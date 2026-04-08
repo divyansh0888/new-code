@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width initial-scale=1.0">
+<link  rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<title>Travel Guide Website</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;}
+
+:root{
+  --accent:#ff6b35;
+  --accent-dark:#e64b2d;
+  --glass: rgba(255,255,255,0.08);
+  --muted:#9aa4b2;
+  --max-width:1100px;
+  --radius:14px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+
+.hero{
+  width: 100%;
+  height: 750px;
+  background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+  url(vecteezy_majestic-taj-mahal-at-sunrise-surrounded-by-lush-gardens-in_49085444.jpeg);
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  
+}
+
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:20px;
+  left:21%;
+  transform:translateX(-50%);
+  background:var(--glass);
+  backdrop-filter:blur(10px);
+  padding:12px 30px;
+  border-radius:30px;
+  z-index:100;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 12px;
+  font-weight:600;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:wheat;
+  transform: scale(1.07);
+}
+
+.cta{
+  background:linear-gradient(90deg,var(--accent),var(--accent-dark));
+  padding:8px 14px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  font-weight:700;
+  cursor:pointer;
+}
+
+
+/* HERO TEXT */
+.hero-text{
+  position:absolute;
+  top:73%;
+  left:20%;
+  transform:translate(-50%,-50%);
+  text-align:left;
+  color:white;
+}
+
+.hero-text h1{
+  font-size:55px;
+  letter-spacing:4px;
+  font-weight: 300;
+}
+
+.hero-text h2{
+  font-size:58px;
+  margin-top:-10px;
+  color: wheat;
+}
+/* ============red button plan your trip============ */
+.btn{
+  background-color: rgb(247, 3, 3);
+  color: white;
+  display: inline-block;
+  width: 200px;
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.btn:hover{
+  background-color: rgb(200, 0, 0);
+  color: wheat;
+  transform: scale(1.07);
+}
+
+.box1{
+  width: 100%;
+  height: 60px;
+  background-color: white;
+  position: relative;
+  margin-top: -19px;
+}
+/* =========login section========= */
+/* LOGIN MODAL */
+#loginModal{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.5);
+  z-index:200;
+}
+
+.modal-content{
+  width:350px;
+  margin:12% auto;
+  background:white;
+  padding:25px;
+  border-radius:15px;
+}
+
+.modal-content h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.input-field{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+}
+
+/* Email = outline look */
+.input-email{
+  border:2px solid #ff6b35;
+}
+
+/* Password = filled color look */
+.input-pass{
+  border:none;
+  background:#ffe4d9;
+}
+
+.close{
+  float:right;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* =======slider section======= */
+
+/* SECTION TITLE */
+.sec-title{
+    text-align:center;
+    font-size:35px;
+    margin-top:40px;
+    margin-bottom:20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* SLIDER WRAPPER */
+.slider-container{
+    position:relative;
+    width:90%;
+    margin:auto;
+    overflow:hidden;
+}
+
+/* SLIDER */
+.slider{
+    display:flex;
+    gap:25px;
+    width:max-content;
+    animation: slide 14s linear infinite;
+}
+
+/* CARD */
+.sec-title{
+    text-align:center;
+    font-size:35px;
+    margin-top:40px;
+    margin-bottom:20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.slider-container{
+    position:relative;
+    width:90%;
+    margin:auto;
+    overflow:hidden;
+}
+
+.slider{
+    display:flex;
+    gap:25px;
+    width:max-content;
+    transition: transform 0.5s ease;
+}
+
+.card{
+    width:300px;
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:5 5px 15px rgba(0,0,0,0.15);
+}
+
+.card img{
+    width:100%;
+    border-radius:12px;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    font-size:22px;
+    margin:10px 0 5px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+}
+
+.trip-btn{
+    margin-top:10px;
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    background:#0b3d91;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.trip-btn:hover{
+    background:#072a68;
+}
+
+.next-btn{
+    position:absolute;
+    right:0;
+    top:45%;
+    transform:translateY(-50%);
+    background:white;
+    border:none;
+    font-size:25px;
+    padding:12px 15px;
+    border-radius:50%;
+    cursor:pointer;
+    box-shadow:5px 4px 12px rgba(0,0,0,0.22);
+}
+/* SECTION */
+.box3{
+  text-align:center;
+  margin:50px 0;
+}
+
+.box2{
+  width:100%;
+  height:520px;
+  display:flex;
+  justify-content:space-around;
+  background:url(stone-texture-background.jpg);
+  background-size:cover;
+}
+
+/* ===== IMAGE CARD ===== */
+.box25{
+  width:23%;
+  height:420px;
+  margin-top:50px;
+  border-radius:40px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+/* IMAGE */
+.box-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+
+/* OVERLAY */
+.box-overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to top, rgba(0,0,0,.8), transparent);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  padding-bottom:30px;
+  opacity:0;
+  transition:.4s;
+}
+
+.box-overlay h2{
+  color:white;
+  font-size:26px;
+  margin-bottom:15px;
+}
+
+/* BUTTON */
+.btn2{
+  background:red;
+  color:white;
+  padding:10px 22px;
+  border-radius:30px;
+  text-decoration:none;
+}
+
+.btn2:hover{background:darkred}
+
+/* HOVER */
+.box25:hover .box-overlay{opacity:1}
+.box25:hover .box-img{transform:scale(1.12)}
+
+
+/* ==========yellow box=========== */
+
+.crafts-section{
+  width:100%;
+  min-height:700px; /* full height ke liye */
+  background:
+    linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+    url("vecteezy_a-white-and-red-wave-with-a-white-background_53826369.jpg");
+
+  background-size: cover;      /* image full cover kare */
+  background-position: center; /* center se crop ho */
+  background-repeat: no-repeat;
+
+  padding:80px 6%;
+  text-align:center;
+}
+
+.crafts-section h1{
+  font-size:64px;
+  color:white;
+  letter-spacing:2px;
+  margin-top:-50px;
+}
+
+.subtitle{
+  color:cornsilk;
+  font-size:50px;
+  margin-top:-30px;
+}
+
+.crafts-cards{
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+}
+
+/* CARD */
+.craft-card{
+  background:#f5f5f5;
+  width:25%;
+  height: 400px;
+  border-radius:12px;
+  overflow:hidden;
+  transition:.4s;
+  cursor:pointer;
+}
+
+.craft-card img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+}
+
+/* TEXT */
+.craft-content{
+  padding:25px;
+  text-align:left;
+}
+
+.craft-content span{
+  color:red;
+  font-weight:600;
+  font-size:16px;
+}
+
+.craft-content h3{
+  font-size:26px;
+  margin-top:10px;
+  color:black;
+}
+
+.craft-link{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+}
+
+
+/* HOVER */
+.craft-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.25);
+}
+
+
+/* ////Footer section Bottom section////// */
+.footer{
+  position:relative;
+  background:url("Chittorgarh\ Fort\,\ India.jpg");
+  background-size:cover;
+  background-position:center;
+  color:white;
+  padding:80px 8% 30px;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.footer-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+}
+
+.footer-top{
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  gap:60px;
+  z-index:1;
+}
+
+.footer-col{
+  max-width:260px;
+}
+
+.footer-logo{
+  font-size:42px;
+  font-weight:500;
+  margin-bottom:20px;
+}
+
+.footer-logo span{color:red}
+
+.footer h3{
+  font-size:22px;
+  margin-bottom:15px;
+}
+
+.footer a{
+  display:block;
+  color:#ddd;
+  text-decoration:none;
+  margin:8px 0;
+}
+
+.footer a:hover{color:white}
+
+.socials i{
+  font-size:20px;
+  margin-right:14px;
+  cursor:pointer;
+}
+
+.news-btn{
+  margin-top:15px;
+  background:red;
+  border:none;
+  padding:12px 28px;
+  color:white;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.news-btn:hover{background:darkred}
+
+.qr img{
+  width:130px;
+  background:none;
+  padding:10px;
+}
+
+.footer-bottom{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  margin-top:50px;
+  border-top:1px solid rgba(255,255,255,0.3);
+  padding-top:20px;
+  font-size:14px;
+}
+
+
+/* ===== HERO 2 INTERNATIONAL SLIDER ===== */
+
+.hero2{
+  width:100%;
+  height:750px;
+  background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+  url(vecteezy_map-world-seperate-countries_11990642.jpg);
+  background-size:cover;
+  background-position:center;
+  padding:60px 0;
+  overflow:hidden;
+}
+
+/* slider window */
+.hero2-slider{
+  width:100%;
+  overflow:hidden;
+  margin-top:40px;
+}
+
+/* moving track */
+.hero2-track{
+  display:flex;
+  gap:25px;
+  width:max-content;
+  animation:hero2move 30s linear infinite; /* SLOW + SMOOTH */
+}
+
+/* HOVER = STOP MOVE */
+.hero2-slider:hover .hero2-track{
+  animation-play-state: paused;
+}
+
+/* each card */
+.hero2-box{
+  width:25vw;          /* 4 box visible */
+  max-width:300px;
+  height:520px;
+  border-radius:40px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+/* image */
+.hero2-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.3s;
+}
+
+/* overlay */
+.hero2-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  padding-bottom:30px;
+  opacity:0;
+  transition:.2s;
+}
+
+.hero2-overlay h2{
+  color:white;
+  font-size:24px;
+  margin-bottom:12px;
+}
+
+/* hover effect */
+.hero2-box:hover img{
+  transform:scale(1.12);
+}
+
+.hero2-link{
+  display:block;
+  width:100%;
+  height:100%;
+  text-decoration:none;
+}
+
+.hero2-link img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+
+.hero2-box:hover .hero2-overlay{
+  opacity:1;
+}
+
+/* auto move animation */
+@keyframes hero2move{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+
+ /* booking section👇🏻 */
+.booking-hero{
+  width:100%;
+  height:600px;
+  background:url("vecteezy_red-and-gray-or-grey-wing-of-plane-with-blue-sky-and-white_14174487.jpg") center/cover no-repeat;
+  position:relative;
+  text-align:center;
+  color:white;
+  padding-top:60px;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(rgba(0,0,50,.7), rgba(0,0,0,.6));
+}
+
+.booking-hero *{
+  position:relative;
+  z-index:1;
+}
+
+/* Titles */
+.small-title{
+  font-size:60px;
+  font-weight:300;
+  margin-top: -50px;
+}
+
+.main-title{
+  font-size:90px;
+  margin:10px 0 40px;
+
+}
+
+/* Tabs */
+.tabs{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-bottom:40px;
+}
+
+.tab{
+  padding:12px 28px;
+  border:2px solid rgba(255,255,255,.4);
+  background:transparent;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+}
+/* hover */
+.tab:hover{
+  background:red;
+  color:white;
+}
+
+.tab.active{
+  background:red;
+  border-color:red;
+}
+
+/* Search Box */
+.search-box{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.search-box input,
+.search-box select{
+  padding:14px;
+  width:180px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+.search-btn{
+  padding:14px 30px;
+  background:#ddd;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+@media (max-width: 600px){
+
+/* ===== NAVBAR ===== */
+nav{left:50%;padding:10px 18px; width: 80%;}
+nav a{margin:0 6px;font-size:14px; }
+/* ===== HERO ===== */
+.hero{height:600px;}
+.hero-text{left:50%;top:70%;text-align:center;}
+.hero-text h1{font-size:36px;}
+.hero-text h2{font-size:38px;}
+.btn{width:170px;height:45px;line-height:45px;}
+/* ===== SLIDER CARDS ===== */
+.slider{flex-direction:column;align-items:center; width: 100%;}
+.card{width:90%;}
+/* ===== ATTRACTION BOXES ===== */
+.box2 {flex-direction:column;height:auto;align-items:center;}
+.box25{width:90%;margin-bottom:25px;}
+/* ===== CRAFT SECTION ===== */
+.crafts-cards{flex-direction:column;align-items:center;}
+.craft-card{width:90%;}
+/* ===== INTERNATIONAL SLIDER ===== */
+.hero2-box{width:80vw; height:420px;}
+/* ===== BOOKING SECTION ===== */
+.small-title{font-size:38px;}
+.main-title{font-size:48px;}
+.tabs{flex-wrap:wrap;}
+.search-box input,.search-box select{width:90%;}
+/* ===== FOOTER ===== */
+.footer-top{flex-direction:column;gap:30px;}
+.footer-col{max-width:100%;text-align:center;}}
+
+
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#about">About</a>
+  <a href="#info">Information</a>
+  <a href="#explore">Explore</a>
+  <a href="#more">More</a>
+  <a class="cta" id="loginBtn">Login</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <h1>Tour the</h1>
+    <h2>INCREDIBLE INDIA</h2>
+    <a href="#" class="btn">Plan your trip</a>
+    <p style="font-size:18px; margin-top: 20px;">Explore India • Culture • Nature</p>
+  </div>
+</div>
+
+<div class="box1">
+  <h1 style="font-family: Arial; padding: 10px; font-weight: 400; color: gray; font-size: 45px;">Discover the Beauty of India.</h1>
+  <p style="text-align: right; margin-top: -50px; margin-right: 20px; font-size: xx-large;">#explore</p>
+</div>
+
+
+<!-- LOGIN MODAL -->
+<div id="loginModal">
+  <div class="modal-content">
+    <span class="close" id="closeModal">&times;</span>
+    <h2>Login</h2>
+
+    <input type="email" placeholder="Enter Email" class="input-field input-email">
+    <input type="password" placeholder="Enter Password" class="input-field input-pass">
+
+    <button style="width:100%; padding:12px; border:none; background:#ff6b35; color:white; border-radius:8px; font-size:16px; margin-top:10px;">
+      Login
+    </button>
+  </div>
+</div>
+
+<section class="slider-section">
+    <h1 class="sec-title">Popular Destinations</h1>
+
+    <div class="slider-container">
+        <div class="slider" id="slider">
+
+            <!-- CARD 1 -->
+            <div class="card">
+                <img src="vecteezy_beautiful-pallava-architecture-and-exclusive-sculptures-at_14609020.jpg" alt="">
+                <h3>Alappuzha, Kerala</h3>
+                <p>Alappuzha, often called the “Venice of the East,” is famous for its interconnected canals, lagoons, and backwaters that have shaped
+                     its culture for centuries. Developed as a major port town by the Travancore kings in the 18th century, it became an important center 
+                     for trade and coir production. Today, Alappuzha is known worldwide for its serene backwater houseboats and the iconic.</p>
+                     <br>
+                <button class="trip-btn" >Plan your Trip</button>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="card">
+                <img src="vecteezy_coconut-trees-palms-against-the-blue-sky-of-india_38153019.jpg" alt="">
+                <h3>Dudhsagar, Goa</h3>
+                <p>Dudhsagar Waterfall, located on the Goa–Karnataka border, is one of India’s tallest and most iconic waterfalls, 
+                    famous for its milky white cascade that resembles flowing milk. Surrounded by the lush forests of the Western Ghats, it has
+                     long been a major attraction for nature lovers and trekkers. Over the years, its beauty—especially with trains passing beside the falls—has made it one 
+                     of Goa’s most photographed natural wonders.</p>
+                <button class="trip-btn">Plan your Trip</button>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="card">
+                <img src="vecteezy_colorful-temple-by-riverside-during-early-morning-in-serene_73752457.jpg" alt="">
+                <h3>Golconda, Telangana</h3>
+                <p>Golconda Fort served as the powerful capital of the Qutb Shahi dynasty during the 16th and 17th centuries. 
+                    It became world-famous for its flourishing diamond trade, producing legendary gems like the Koh-i-Noor and the Hope Diamond.
+                     In 1687, the Mughal emperor Aurangzeb captured the fort, bringing an end to Qutb Shahi rule and marking a major turning point in its history..</p>
+                     <br>
+                <button class="trip-btn">Plan your Trip</button>
+            </div>
+            <div class="card">
+                <img src="vecteezy_beautiful-day-time-view-of-keran-valley-neelam-valley_30757673.JPG" alt="">
+                <h3>Kashmir</h3>
+                <p>Kashmir, often called “Paradise on Earth,” is renowned for its stunning landscapes of mountains, valleys, and lakes. Historically,
+                     it was ruled by various dynasties including the Mauryas, Mughals, and Dogras, each leaving a rich cultural and architectural heritage. 
+                     Today, Kashmir remains famous for its natural beauty, handicrafts, and tourism, attracting visitors from around the world.</p>
+                     <br>
+                <button class="trip-btn" id="loginBtn">Plan your Trip</button>
+            </div>
+
+        </div>
+
+        <button class="next-btn" id="nextBtn">➤</button>
+    </div>
+</section>
+<div class="box3" id="explore">
+  <h1 style="font-size:60px;color:#2ab0e4;">Attraction</h1>
+  <p>— worth a thousand stories —</p>
+</div>
+
+<div class="box2" >
+
+  <div class="box25">
+    <img src="vecteezy_amritsar-india-may-31-2023-beautiful-view-of-golden_26845832.jpg" class="box-img">
+    <div class="box-overlay">
+      <h2>The Golden Temple</h2>
+      <a href="https://www.goldentempleamritsar.org" class="btn2">Explore</a>
+    </div>
+  </div>
+
+  <div class="box25">
+    <img src="vecteezy_diwan-i-khas-in-fatehpur-sikri-uttar-pradesh-india-unesco_65443410.jpg" class="box-img">
+    <div class="box-overlay">
+      <h2>Rajesthan Forts</h2>
+      <a href="https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/forts.html" class="btn2">Explore</a>
+    </div>
+  </div>
+
+  <div class="box25">
+    <img src="BAPS.jpg" class="box-img">
+    <div class="box-overlay">
+      <h2>Prem Mandir</h2>
+      <a href="https://premmandir.org.in" class="btn2">Explore</a>
+    </div>
+  </div>
+
+  <div class="box25">
+    <img src="Kedarnath Temple In Snow, snow, temple, devotional, HD phone wallpaper.jpg" class="box-img">
+    <div class="box-overlay">
+      <h2>Kedarnath</h2>
+      <a href="https://badrinath-kedarnath.gov.in/AboutUs/shri-kedarnath.aspx" class="btn2">Explore</a>
+    </div>
+  </div>
+
+</div>
+<!-- ========Yellow section========= -->
+
+
+<section class="crafts-section">
+
+  <h1 >EXQUISITE CRAFTS</h1>
+  <p class="subtitle">— of timeless tradition —</p>
+
+  <div class="crafts-cards">
+
+    <!-- CARD 1 -->
+    <div class="craft-card">
+      <a href="https://www.kashmirbox.com/collections/craft-walnut-wood?srsltid=AfmBOorPEdD0ZTS6jzqwDA5S_QWjfOdXPaKI0QVF4gMYHb8wLdeGMvUn">
+        <img src="vecteezy_intricate-wooden-carved-tray-detailed-floral-design-warm_72215912.jpeg"></a>
+      <div class="craft-content">
+        <span>Jammu and Kashmir</span>
+        <h3>Walnut Wood Carving</h3>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="craft-card">
+      <a href="https://toysofcpt.com/?srsltid=AfmBOopQ6oL74Z9x6QnMqYq9d4QE71b0OviYKJPI3sLbM9P7lRQFw_RC"><img src="Doll.jpg"></a>
+      <div class="craft-content">
+        <span>Karnataka</span>
+        <h3>Channapatna Toys & Dolls</h3>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="craft-card">
+      
+      <a href="https://priorworld.com/editorial/the-puppets-of-rajasthan"><img src="Rajasthani Puppets_ A Splash of Indian Color.jpg" ></a>
+      <div class="craft-content">
+        <span>Rajesthan</span>
+        <h3>Kathputlis</h3>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="craft-card">
+      <a href="https://www.matkatus.com/collections/bagh-prints"> <img src="cloth .jpg"></a>
+      <div class="craft-content">
+        <span>Madhya Pradesh</span>
+        <h3>Bagh Prints of Madhya Pradesh</h3>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- internationl section👇🏻 -->
+<div class="hero2" id="info">
+
+  <h1 style="font-size:80px;color:white;text-align:center; margin-top: -50px;">International</h1>
+  <p style="font-size:30px;color:white;text-align:center;margin-top:-40px;">
+    -- See World, Spend Less --
+  </p>
+
+  <div class="hero2-slider">
+    <div class="hero2-track">
+
+      <!-- BOX 1 -->
+      <div class="hero2-box">
+        <a href="https://vietnam.travel/node/1336" target="_blank" class="hero2-link">
+        <img src="Vietnam.jpg">
+        <div class="hero2-overlay">
+          <h2>Vietnam</h2>
+          <span class="btn2">Explore</span>
+        </div>
+        </a>
+      </div>
+
+      <!-- BOX 2 -->
+      <div class="hero2-box">
+        <a href="https://www.experienceegypt.eg/en" target="_blank" class="hero2-link">
+          
+          <img src="egypt.jpg">
+      <div class="hero2-overlay">
+            <h2>Egypt</h2>
+            <span class="btn2">Explore</span>
+          </div>
+      
+        </a>
+      </div>
+      
+
+      <!-- BOX 3 -->
+      <div class="hero2-box">
+        <a href="https://www.myswitzerland.com/en-gb/" target="_blank" class="hero2-link">
+          <img src="vecteezy_waterfall-near-town-in-switzerland_1248116.jpeg">
+        <div class="hero2-overlay">
+          <h2>Switzerland</h2>
+          <span class="btn2">Explore</span>
+        </div>
+        </a>
+      </div>
+
+      <!-- BOX 4 -->
+      <div class="hero2-box">
+        <a href="https://www.wandererscompass.com/destinations-and-travel-guides/japan-travel-guide/?gad_source=1&gad_campaignid=22916486790&gbraid=0AAAAA9VR4No3yfO_IuCeg3-36gWQIZXpm&gclid=CjwKCAiA3fnJBhAgEiwAyqmY5a94HXHbVTK7iCOPsjLa7jssC7JHQXgrQAU88Ghn1nptuVH66YRW5BoCYekQAvD_BwE" target="_blank" class="hero2-link">
+        <img src="vecteezy_mt-fuji-with-chureito-pagoda-in-japan_2057362.jpg">
+        <div class="hero2-overlay">
+          <h2>Japan</h2>
+          <span class="btn2">Explore</span>
+        </div>
+        </a>
+      </div>
+
+      <!-- DUPLICATE for smooth loop -->
+      <div class="hero2-box">
+        <a href="https://parisjetaime.com/eng/" target="_blank" class="hero2-link">
+        <img src="vecteezy_eiffel-tower-at-paris-france_3407758.jpg">
+        <div class="hero2-overlay">
+          <h2>Paris</h2>
+          <span class="btn2">Explore</span>
+        </div>
+        </a>
+      </div>
+
+      <div class="hero2-box">
+        <a href="https://www.visitdubai.com/en/" target="_blank" class="hero2-link">
+        <img src="vecteezy_burj-khalifa-dubai-uae-is-the-tourist-place_50686262.jpg">
+        <div class="hero2-overlay">
+          <h2>Dubai</h2>
+          <span class="btn2">Explore</span>
+        </div>
+        </a>
+      </div>
+
+      <div class="hero2-box">
+        <a href="https://www.australia.com/en-in" target="_blank" class="hero2-link">
+        <img src="Sydney Opera House Insights.jpg">
+        <div class="hero2-overlay">
+          <h2>Australia</h2>
+          <span class="btn2">Explore</span>
+        </div>
+        </a>
+      </div>
+
+      <div class="hero2-box">
+        <a href="https://www.visitsingapore.com" target="_blank" class="hero2-link">
+        <img src="singapor .jpg">
+        <div class="hero2-overlay">
+          <h2>Singapor</h2>
+          <span class="btn2">Explore</span>
+        </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Booking section -->
+
+<section class="booking-hero" id="about">
+  <div class="overlay"></div>
+
+  <h2 class="small-title">Inspired?</h2>
+  <h1 class="main-title">GET STARTED</h1>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active">✈ Flights</button>
+    <button class="tab">🚆 Trains</button>
+    <button class="tab">🚌 Buses</button>
+    <button class="tab">🚕 Cabs</button>
+    <button class="tab">🏨 Hotels</button>
+  
+  </div>
+ 
+
+  <!-- SEARCH BOX -->
+  <div class="search-box">
+    <input type="text" placeholder="From">
+    <input type="text" placeholder="To">
+    <input type="date">
+    <select>
+      <option>1 Traveller</option>
+      <option>2 Travellers</option>
+    </select>
+    <button class="search-btn">Search</button>
+  </div>
+</section>
+
+
+<footer class="footer" id="more">
+  <div class="footer-overlay"></div>
+
+  <div class="footer-top">
+
+    <!-- LEFT -->
+    <div class="footer-col left">
+      <h1 class="footer-logo">Incredible<span>.</span>India</h1>
+
+      <h3>Follow us</h3>
+      <div class="socials">
+        <i class="fa fa-facebook"></i>
+        <i class="fa fa-twitter"></i>
+        <i class="fa fa-instagram"></i>
+        <i class="fa fa-youtube"></i>
+        <i class="fa fa-linkedin"></i>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h3>Quick links</h3>
+      <a href="#">Attractions</a>
+      <a href="#">Experiences</a>
+      <a href="#">Festivals and Events</a>
+      <a href="#">FAQs</a>
+      <a href="#">Incredible India Content Hub</a>
+      <a href="#">SEPC Medical Tourism Portal</a>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="footer-col">
+      <h3>Newsletter</h3>
+      <p>Sign up for exciting news, learn more about our events and get great travel ideas.</p>
+      <button class="news-btn">Subscribe now</button>
+    </div>
+
+    <!-- QR -->
+    <div class="footer-col qr">
+      <h3>Scan to chat</h3>
+      <img src="whatsapp.jpg">
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <a href="#">Terms of Use</a> |
+    <a href="#">Privacy Policy</a> |
+    <a href="#">Contact Us</a>
+    <p>© Ministry of Tourism, Government of India.</p>
+    <p>Made by Divyansh</p>
+  </div>
+</footer>
+
+
+<script>
+document.getElementById("loginBtn").onclick = function(){
+  document.getElementById("loginModal").style.display = "block";
+};
+
+document.getElementById("closeModal").onclick = function(){
+  document.getElementById("loginModal").style.display = "none";
+};
+
+window.onclick = function(e){
+  if(e.target == document.getElementById("loginModal")){
+    document.getElementById("loginModal").style.display = "none";
+  }
+};
+
+</script>
+
+</body>
+</html>
